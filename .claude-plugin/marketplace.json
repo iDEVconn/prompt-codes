@@ -1,0 +1,11 @@
+{
+  "name": "prompt-codes",
+  "owner": { "name": "iDEVconn" },
+  "plugins": [
+    {
+      "name": "prompt-codes",
+      "source": ".",
+      "description": "L99 / OODA / ARTIFACTS slash commands"
+    }
+  ]
+}

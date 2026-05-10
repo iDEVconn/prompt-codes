@@ -1,0 +1,8 @@
+{
+  "name": "prompt-codes",
+  "version": "0.1.0",
+  "description": "Slash commands that switch Claude into specific reasoning modes: L99 (architecture), OODA (incidents), ARTIFACTS (multi-output).",
+  "author": { "name": "iDEVconn" },
+  "homepage": "https://github.com/iDEVconn/prompt-codes",
+  "license": "MIT"
+}
