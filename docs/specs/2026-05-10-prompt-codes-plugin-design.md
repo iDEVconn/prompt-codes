@@ -160,7 +160,7 @@ No runtime errors are possible from the plugin itself. Failure modes belong to t
 
 Local dry-run before push:
 
-1. Install from local path: `/plugin marketplace add /home/vladimir-tkach/Projects/prompt-codes`.
+1. Install from local path: `/plugin marketplace add ...prompt-codes`.
 2. `/plugin install prompt-codes@prompt-codes`.
 3. Run each command with a synthetic input and verify the output follows the protocol in §4.
 4. If any output drifts from spec, edit the command body and re-test.

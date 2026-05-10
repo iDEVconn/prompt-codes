@@ -2,13 +2,13 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Scaffold a local Claude Code plugin at `/home/vladimir-tkach/Projects/prompt-codes/` that exposes three slash commands (`/l99`, `/ooda`, `/artifacts`), verify locally, and hand off the push step to the user.
+**Goal:** Scaffold a local Claude Code plugin at `...prompt-codes/` that exposes three slash commands (`/l99`, `/ooda`, `/artifacts`), verify locally, and hand off the push step to the user.
 
 **Architecture:** Single plugin at the repository root. The repo doubles as a single-plugin marketplace via `.claude-plugin/marketplace.json`. Each command is a markdown file in `commands/` with frontmatter (`description`, `argument-hint`) and a prompt body that invokes a specific reasoning protocol when called with `$ARGUMENTS`.
 
 **Tech Stack:** Markdown, JSON, git, Claude Code plugin format (`.claude-plugin/`).
 
-**Spec:** `/home/vladimir-tkach/Projects/prompt-codes/docs/specs/2026-05-10-prompt-codes-plugin-design.md`
+**Spec:** `...prompt-codes/docs/specs/2026-05-10-prompt-codes-plugin-design.md`
 
 ---
 
@@ -34,7 +34,7 @@ There is no runtime code — the plugin is pure prompt distribution. "Tests" are
 ### Task 1: LICENSE file
 
 **Files:**
-- Create: `/home/vladimir-tkach/Projects/prompt-codes/LICENSE`
+- Create: `...prompt-codes/LICENSE`
 
 - [ ] **Step 1: Write LICENSE (MIT, 2026, Vladimir Tkach)**
 
@@ -64,7 +64,7 @@ SOFTWARE.
 
 - [ ] **Step 2: Verify file exists**
 
-Run: `test -s /home/vladimir-tkach/Projects/prompt-codes/LICENSE && echo OK`
+Run: `test -s ...prompt-codes/LICENSE && echo OK`
 Expected: `OK`
 
 ---
@@ -72,12 +72,12 @@ Expected: `OK`
 ### Task 2: Plugin and marketplace manifests
 
 **Files:**
-- Create: `/home/vladimir-tkach/Projects/prompt-codes/.claude-plugin/plugin.json`
-- Create: `/home/vladimir-tkach/Projects/prompt-codes/.claude-plugin/marketplace.json`
+- Create: `...prompt-codes/.claude-plugin/plugin.json`
+- Create: `...prompt-codes/.claude-plugin/marketplace.json`
 
 - [ ] **Step 1: Create `.claude-plugin/` directory**
 
-Run: `mkdir -p /home/vladimir-tkach/Projects/prompt-codes/.claude-plugin`
+Run: `mkdir -p ...prompt-codes/.claude-plugin`
 Expected: directory exists, no error.
 
 - [ ] **Step 2: Write `plugin.json`**
@@ -111,7 +111,7 @@ Expected: directory exists, no error.
 
 - [ ] **Step 4: Validate JSON**
 
-Run: `jq . /home/vladimir-tkach/Projects/prompt-codes/.claude-plugin/plugin.json && jq . /home/vladimir-tkach/Projects/prompt-codes/.claude-plugin/marketplace.json`
+Run: `jq . ...prompt-codes/.claude-plugin/plugin.json && jq . ...prompt-codes/.claude-plugin/marketplace.json`
 Expected: both files print valid JSON, no parse error.
 
 ---
@@ -119,11 +119,11 @@ Expected: both files print valid JSON, no parse error.
 ### Task 3: `/l99` command
 
 **Files:**
-- Create: `/home/vladimir-tkach/Projects/prompt-codes/commands/l99.md`
+- Create: `...prompt-codes/commands/l99.md`
 
 - [ ] **Step 1: Create `commands/` directory**
 
-Run: `mkdir -p /home/vladimir-tkach/Projects/prompt-codes/commands`
+Run: `mkdir -p ...prompt-codes/commands`
 Expected: directory exists.
 
 - [ ] **Step 2: Write `commands/l99.md`**
@@ -163,7 +163,7 @@ Ask: "Approve this direction, or revisit options?" Do not implement until explic
 
 - [ ] **Step 3: Verify file present and frontmatter intact**
 
-Run: `head -4 /home/vladimir-tkach/Projects/prompt-codes/commands/l99.md`
+Run: `head -4 ...prompt-codes/commands/l99.md`
 Expected: first line `---`, then `description:` and `argument-hint:` lines, then `---`.
 
 ---
@@ -171,7 +171,7 @@ Expected: first line `---`, then `description:` and `argument-hint:` lines, then
 ### Task 4: `/ooda` command
 
 **Files:**
-- Create: `/home/vladimir-tkach/Projects/prompt-codes/commands/ooda.md`
+- Create: `...prompt-codes/commands/ooda.md`
 
 - [ ] **Step 1: Write `commands/ooda.md`**
 
@@ -204,7 +204,7 @@ After acting: report outcome in one line. Loop again if not resolved.
 
 - [ ] **Step 2: Verify file**
 
-Run: `head -4 /home/vladimir-tkach/Projects/prompt-codes/commands/ooda.md`
+Run: `head -4 ...prompt-codes/commands/ooda.md`
 Expected: frontmatter block intact.
 
 ---
@@ -212,7 +212,7 @@ Expected: frontmatter block intact.
 ### Task 5: `/artifacts` command
 
 **Files:**
-- Create: `/home/vladimir-tkach/Projects/prompt-codes/commands/artifacts.md`
+- Create: `...prompt-codes/commands/artifacts.md`
 
 - [ ] **Step 1: Write `commands/artifacts.md`**
 
@@ -250,7 +250,7 @@ Rules:
 
 - [ ] **Step 2: Verify file**
 
-Run: `head -4 /home/vladimir-tkach/Projects/prompt-codes/commands/artifacts.md`
+Run: `head -4 ...prompt-codes/commands/artifacts.md`
 Expected: frontmatter block intact.
 
 ---
@@ -258,7 +258,7 @@ Expected: frontmatter block intact.
 ### Task 6: README
 
 **Files:**
-- Create: `/home/vladimir-tkach/Projects/prompt-codes/README.md`
+- Create: `...prompt-codes/README.md`
 
 - [ ] **Step 1: Write `README.md`**
 
@@ -321,7 +321,7 @@ MIT — see `LICENSE`.
 
 - [ ] **Step 2: Verify file**
 
-Run: `head -5 /home/vladimir-tkach/Projects/prompt-codes/README.md`
+Run: `head -5 ...prompt-codes/README.md`
 Expected: title line `# prompt-codes` and intro paragraph.
 
 ---
@@ -329,13 +329,13 @@ Expected: title line `# prompt-codes` and intro paragraph.
 ### Task 7: Initialize git and make the first commit
 
 **Files:**
-- Affects: `/home/vladimir-tkach/Projects/prompt-codes/.git/` (new)
+- Affects: `...prompt-codes/.git/` (new)
 
 - [ ] **Step 1: Init repo (only if not already a git repo)**
 
 Run:
 ```bash
-cd /home/vladimir-tkach/Projects/prompt-codes && \
+cd ...prompt-codes && \
   if [ ! -d .git ]; then git init -b main; fi && \
   git status --short
 ```
@@ -345,7 +345,7 @@ Expected: untracked list contains `.gitignore`, `LICENSE`, `README.md`, `.claude
 
 Run:
 ```bash
-cd /home/vladimir-tkach/Projects/prompt-codes && \
+cd ...prompt-codes && \
   git add .gitignore LICENSE README.md \
           .claude-plugin/plugin.json .claude-plugin/marketplace.json \
           commands/l99.md commands/ooda.md commands/artifacts.md \
@@ -358,7 +358,7 @@ Expected: no error, all paths staged.
 
 Run:
 ```bash
-cd /home/vladimir-tkach/Projects/prompt-codes && \
+cd ...prompt-codes && \
   git commit -m "feat: initial prompt-codes plugin with L99 / OODA / ARTIFACTS commands"
 ```
 Expected: commit created, summary lists 10 files.
@@ -367,7 +367,7 @@ Expected: commit created, summary lists 10 files.
 
 Run:
 ```bash
-cd /home/vladimir-tkach/Projects/prompt-codes && \
+cd ...prompt-codes && \
   git remote get-url origin 2>/dev/null || \
   git remote add origin https://github.com/iDEVconn/prompt-codes.git
 git remote -v
@@ -384,7 +384,7 @@ This task verifies the plugin format before the user pushes. It uses Claude Code
 
 In Claude Code REPL:
 ```text
-/plugin marketplace add /home/vladimir-tkach/Projects/prompt-codes
+/plugin marketplace add ...prompt-codes
 ```
 Expected: marketplace `prompt-codes` registered, lists 1 plugin.
 
@@ -431,7 +431,7 @@ Pass criteria:
 Edit the offending file under `commands/`, save, re-run the corresponding `/<code>` invocation. Repeat until all three pass. After fixes, amend or commit:
 
 ```bash
-cd /home/vladimir-tkach/Projects/prompt-codes && \
+cd ...prompt-codes && \
   git add commands/<file>.md && \
   git commit -m "fix(<code>): tighten protocol after acceptance test"
 ```
@@ -446,12 +446,12 @@ This task is performed by the user (Vladimir) — the agent only confirms that l
 
 ```text
 LOCAL STATE READY:
-  - /home/vladimir-tkach/Projects/prompt-codes/ has main branch with 1+ commit.
+  - ...prompt-codes/ has main branch with 1+ commit.
   - origin = https://github.com/iDEVconn/prompt-codes.git
 
 USER ACTIONS:
   1. Push:
-       cd /home/vladimir-tkach/Projects/prompt-codes
+       cd ...prompt-codes
        git push -u origin main
   2. Flip repo visibility to public on github.com/iDEVconn/prompt-codes/settings.
   3. From any Claude Code session run:
