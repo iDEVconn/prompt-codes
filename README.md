@@ -2,11 +2,11 @@
 
 Three slash commands that switch Claude into specific reasoning modes. Distributed as a single Claude Code plugin.
 
-| Code         | Use when                       | Behavior                                                                                       |
-|--------------|--------------------------------|------------------------------------------------------------------------------------------------|
-| `/l99`       | hard architectural decision    | Frame → 2–3 options → recommendation; waits for approval before any code.                      |
-| `/ooda`      | time-pressured call / incident | Observe → Orient → Decide → Act. Each section ≤ 2 sentences, total ≤ 200 words.                |
-| `/artifacts` | multi-output task              | Index list at top, then one labeled block per deliverable. No prose between artifact blocks.   |
+| Code                      | Use when                       | Behavior                                                                                       |
+|---------------------------|--------------------------------|------------------------------------------------------------------------------------------------|
+| `/prompt-codes:l99`       | hard architectural decision    | Frame → 2–3 options → recommendation; waits for approval before any code.                      |
+| `/prompt-codes:ooda`      | time-pressured call / incident | Observe → Orient → Decide → Act. Each section ≤ 2 sentences, total ≤ 200 words.                |
+| `/prompt-codes:artifacts` | multi-output task              | Index list at top, then one labeled block per deliverable. No prose between artifact blocks.   |
 
 ## Install
 
@@ -18,9 +18,9 @@ Three slash commands that switch Claude into specific reasoning modes. Distribut
 ## Usage
 
 ```text
-/l99 should we move auth into a separate service?
-/ooda prod 500 errors started 5 minutes ago
-/artifacts scaffold checkout webhook + tests + docs
+/prompt-codes:l99 should we move auth into a separate service?
+/prompt-codes:ooda prod 500 errors started 5 minutes ago
+/prompt-codes:artifacts scaffold checkout webhook + tests + docs
 ```
 
 Each command takes a free-form argument that becomes the task. The command body switches Claude into the matching protocol for that single response.
