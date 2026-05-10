@@ -4,7 +4,10 @@
   "plugins": [
     {
       "name": "prompt-codes",
-      "source": ".",
+      "source": {
+        "source": "github",
+        "repo": "iDEVconn/prompt-codes"
+      },
       "description": "L99 / OODA / ARTIFACTS slash commands"
     }
   ]
